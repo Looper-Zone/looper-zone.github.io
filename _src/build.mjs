@@ -17,7 +17,8 @@ const page=(file,r,title,desc,share,body)=>{const url=cfg.base+file.replace(/ind
 <main class="w">${body}</main>
 <footer><div class="w"><div>${apps.map(a=>`<a class="t" href="${r}${a.id}/">${a.name}</a>`).join('')}<a class="t" href="${r}privacy.html">Privacy</a></div>${soc}</div></footer>
 <script>document.querySelectorAll('.pet').forEach(b=>b.onclick=()=>{b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');setTimeout(()=>b.classList.remove('hop'),1800)});
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelectorAll('[data-ios]').forEach(a=>{a.href=a.dataset.ios;a.textContent=a.dataset.label;a.removeAttribute('download')})</script></body></html>`;
+if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('on-android');
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){document.documentElement.classList.add('on-ios');document.querySelectorAll('[data-ios]').forEach(a=>{a.href=a.dataset.ios;a.textContent=a.dataset.label;a.removeAttribute('download')})}</script></body></html>`;
   fs.writeFileSync(path.join(root,file),html)};
 // apps.json holds everything about each app. "apk" is the download link of the signed app. On an iPhone the button leads to the iPhone steps instead.
 const apps=JSON.parse(fs.readFileSync(path.join(root,'_src/apps.json')));
