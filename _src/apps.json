@@ -68,7 +68,7 @@
    "On Android it asks to show notifications, so it can remind you. It also uses alarms, so reminders ring on time, and it sets them again after your phone restarts."
   ],
   "backup": true,
-  "computer": "Install it, so your browser does not clear it. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other."
+  "computer": "Install it, so your browser does not clear your data. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other."
  },
  {
   "id": "money",
@@ -147,7 +147,7 @@
    "On Android it asks to show notifications and uses alarms, only for the evening reminder, and sets that again after your phone restarts."
   ],
   "backup": true,
-  "computer": "Install it, so your browser does not clear it. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other."
+  "computer": "Install it, so your browser does not clear your data. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other."
  },
  {
   "id": "pdf-tools",
