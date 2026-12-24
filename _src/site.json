@@ -1,8 +1,6 @@
 {
   "base": "https://looper-zone.github.io/",
-  "version": "2.2",
   "instagram": "https://www.instagram.com/looperzonetech",
   "youtube": "https://www.youtube.com/@LooperZone",
-  "x": "",
-  "apk": "https://github.com/Looper-Zone/habit-planner/releases/download/v2.2/habit-planner.apk"
+  "x": ""
 }

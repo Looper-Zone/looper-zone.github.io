@@ -1,3 +1,218 @@
 [
-  {"id":"habit-planner","name":"Habit Planner","for":"Android and iPhone","line":"Build a daily routine, time your study and keep a to-do list, with a cat who is happy when you finish.","shot":"habits","alt":"Habit Planner showing 1 of 4 habits done today"}
+ {
+  "id": "habit-planner",
+  "name": "Habit Planner",
+  "version": "2.3",
+  "apk": "https://github.com/Looper-Zone/habit-planner/releases/download/v2.3/habit-planner.apk",
+  "size": "Under 1 MB",
+  "hold": "",
+  "line": "Build a daily routine, time your study and keep a to-do list, with a cat who is happy when you finish.",
+  "shot": "habits",
+  "alt": "Habit Planner showing 1 of 4 habits done today",
+  "title": "Habit Planner: free habit tracker, no ads",
+  "desc": "A free habit planner with a study timer, to-do list and reminders. No ads, no login. For Android and iPhone.",
+  "lead": "Habits you do every day, tasks you do once, and a cat who cheers for both.",
+  "hero": [
+   "habits-dark",
+   "The Habits screen in dark mode"
+  ],
+  "shots": [
+   [
+    "habits",
+    "Habits grouped by morning and night, each with a progress ring",
+    "Follow a routine",
+    "Tick a habit, count glasses of water or run a study timer."
+   ],
+   [
+    "tasks",
+    "Tasks grouped into today, tomorrow and later",
+    "Clear your tasks",
+    "Add a day, a reminder, a star or a checklist."
+   ],
+   [
+    "progress",
+    "A month calendar with finished days marked",
+    "See your month",
+    "Streaks, perfect days and total study hours."
+   ],
+   [
+    "themes",
+    "The settings screen with six colour themes",
+    "Make it yours",
+    "Six themes, light or dark, and a cat you can name."
+   ]
+  ],
+  "iphone": "Reminders do not work on iPhone. Everything else does.",
+  "faq": [
+   [
+    "Do I have to pay for anything?",
+    "No. Every feature is free, and there are no ads."
+   ],
+   [
+    "Where is my data kept?",
+    "Only on your phone. We cannot see it. This also means we cannot bring it back if you lose your phone, so save a backup from Settings now and then."
+   ],
+   [
+    "How do I get a new version?",
+    "Come back to this page, download the new file and install it over the old one. Your habits stay as they are."
+   ],
+   [
+    "My reminders do not ring. What can I do?",
+    "Allow notifications for Habit Planner. On some phones, such as Xiaomi, Vivo, Oppo and Realme, also turn off battery saving for the app."
+   ]
+  ],
+  "privacy": [
+   "Your habits, tasks and settings are saved on your phone. The app has no ads, no login and no tracking, and it does not send your data to us or to anyone else.",
+   "On Android it asks to show notifications, so it can remind you. It also uses alarms, so reminders ring on time, and it sets them again after your phone restarts."
+  ],
+  "backup": true
+ },
+ {
+  "id": "money",
+  "name": "Money",
+  "version": "1.1",
+  "apk": "https://github.com/Looper-Zone/money/releases/download/v1.1/money.apk",
+  "size": "Under 1 MB",
+  "hold": "coin",
+  "line": "Note what you spend in a few seconds, set a monthly budget and see where it all went.",
+  "title": "Money: free spending tracker, no ads",
+  "desc": "A free spending tracker with a monthly budget and an Excel file. No ads, no login, no bank access. For Android and iPhone.",
+  "lead": "Note what you spend in a few seconds, and see what is left for the month.",
+  "hero": [
+   "money-dark",
+   "The Money screen in dark mode, showing spending and what is left"
+  ],
+  "shots": [
+   [
+    "money-add",
+    "Adding 249 rupees for food with big number buttons",
+    "Add it in seconds",
+    "Type the amount, tap a category, done."
+   ],
+   [
+    "money-list",
+    "A list of spending grouped by day",
+    "Look back any time",
+    "Every entry by day, and a search across all months."
+   ],
+   [
+    "money-month",
+    "The month screen with a budget and a chart of each day",
+    "Keep to a budget",
+    "See what is left, and how much that is for each day."
+   ],
+   [
+    "money-cats",
+    "Spending by category, each with its share",
+    "See where it went",
+    "Rent, food, travel and your own categories."
+   ]
+  ],
+  "iphone": "The evening reminder does not work on iPhone. Everything else does.",
+  "faq": [
+   [
+    "Do I have to pay for anything?",
+    "No. Every feature is free, and there are no ads."
+   ],
+   [
+    "Does it read my bank account or SMS?",
+    "No. It never asks for them. You type what you spend, so nobody else sees it."
+   ],
+   [
+    "Can I use it with Excel?",
+    "Yes. On the Month page, save one month or all months as a file that opens in Excel or Google Sheets."
+   ],
+   [
+    "Can it add my rent or EMI by itself?",
+    "Yes. Turn on Every month when you add it. It adds itself on the same day next month."
+   ],
+   [
+    "Where is my data kept?",
+    "Only on your phone. We cannot see it. This also means we cannot bring it back if you lose your phone, so save a backup from Settings now and then."
+   ],
+   [
+    "My reminders do not ring. What can I do?",
+    "Allow notifications for Money. On some phones, such as Xiaomi, Vivo, Oppo and Realme, also turn off battery saving for the app."
+   ]
+  ],
+  "privacy": [
+   "What you spend, what you get and your budget are saved on your phone. The app never asks for your bank account, SMS or contacts. It has no ads, no login and no tracking, and it does not send your data to us or to anyone else.",
+   "On Android it asks to show notifications and uses alarms, only for the evening reminder, and sets that again after your phone restarts."
+  ],
+  "backup": true
+ },
+ {
+  "id": "pdf-tools",
+  "name": "PDF Tools",
+  "version": "1.0",
+  "apk": "https://github.com/Looper-Zone/pdf-tools/releases/download/v1.0/pdf-tools.apk",
+  "size": "Under 2 MB",
+  "hold": "page",
+  "line": "Turn photos into a PDF, join, split, make smaller or add a password, without uploading anything.",
+  "title": "PDF Tools: free and private, no ads",
+  "desc": "Free PDF tools that work without internet: photos to PDF, join, split, arrange pages, make smaller, password. Your files never leave your phone.",
+  "lead": "Photos to PDF, join, split and more. Your files never leave your phone.",
+  "hero": [
+   "pdf-dark",
+   "The PDF Tools screen in dark mode with six tools"
+  ],
+  "shots": [
+   [
+    "pdf-photos",
+    "Three photographed notes ready to become one PDF",
+    "Photos to PDF",
+    "Pick many photos, or use the camera for papers and bills."
+   ],
+   [
+    "pdf-arrange",
+    "Six pages of a PDF shown as small pictures",
+    "Put pages in order",
+    "Move, turn or delete pages. Join PDFs, or take some pages out."
+   ],
+   [
+    "pdf-small",
+    "A finished PDF that went from 34 MB to 1.5 MB",
+    "Make it smaller",
+    "Choose a size such as 2 MB or 200 KB for email and forms."
+   ],
+   [
+    "pdf-tools",
+    "The six tools of the app",
+    "Lock it",
+    "Add a password, or remove one you know."
+   ]
+  ],
+  "iphone": "To keep a PDF outside the app, tap Share or save, then Save to Files.",
+  "faq": [
+   [
+    "Do I have to pay for anything?",
+    "No. Every feature is free, and there are no ads."
+   ],
+   [
+    "Are my files uploaded somewhere?",
+    "No. Everything happens on your phone. The Android app does not even have permission to use the internet."
+   ],
+   [
+    "Can I open a PDF from WhatsApp?",
+    "Yes, on Android. Share the PDF or open it with PDF Tools, then pick what you want to do."
+   ],
+   [
+    "How small can it make a PDF?",
+    "It works best on scans and photos. PDFs with only text are already small. If your size cannot be reached, the app tells you."
+   ],
+   [
+    "Can it open a PDF if I forgot the password?",
+    "No. You need to know the password to open or unlock a PDF."
+   ],
+   [
+    "Where do my finished PDFs go?",
+    "They are kept in My files inside the app. If you remove the app they go too, so save or share the ones you need."
+   ]
+  ],
+  "privacy": [
+   "Your photos and PDFs are opened, changed and kept only on your phone. The Android app asks for no permissions at all, not even internet, so it cannot send your files anywhere. A file leaves the app only when you share or save it yourself.",
+   "PDFs in My files are not part of your phone's backup to Google."
+  ],
+  "backup": false
+ }
 ]
