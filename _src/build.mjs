@@ -3,7 +3,7 @@ import fs from 'node:fs';import{createHash}from'node:crypto';import path from 'n
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),cfg=JSON.parse(fs.readFileSync(path.join(root,'_src/site.json')));
 const cat=fs.readFileSync(path.join(root,'_src/cat.js'),'utf8'),{catSVG,LZ}=new Function(cat+';return{catSVG,LZ}')();
 const HOOD=['#1c1d21','#3a3d44','#ffffff'],lz=`<svg viewBox="80 95 840 1065" fill="currentColor" aria-hidden="true"><path d="${LZ}"/></svg>`;
-const ver=createHash('sha256').update(fs.readFileSync(path.join(root,'_src/style.css'))).digest('hex').slice(0,8); // a new address after each style change, so browsers do not show the old look
+const ver=createHash('sha256').update(fs.readFileSync(path.join(root,'_src/style.css'))).update(fs.readFileSync(path.join(root,'_src/reviews.js'))).digest('hex').slice(0,8); // a new address after each style change, so browsers do not show the old look
 const S={instagram:['Instagram','<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.500 7.500v.01"/>'],youtube:['YouTube','<rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10 9.500l5 2.500-5 2.500z"/>'],x:['X','<path d="M4 4l11.700 16H20L8.300 4zM4 20l6.800-6.800M13.200 10.800L20 4"/>']};
 const soc=`<div class="soc">${Object.keys(S).filter(k=>cfg[k]).map(k=>`<a href="${cfg[k]}" aria-label="Looper Zone on ${S[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${S[k][1]}</svg></a>`).join('')}</div>`;
 const pet=(m,hold)=>`<button class="pet" aria-label="Pat Loopy the cat">${catSVG(m,HOOD,'',hold)}</button>`;
@@ -25,12 +25,25 @@ const apps=JSON.parse(fs.readFileSync(path.join(root,'_src/apps.json')));
 const dl=(a,r)=>`<a class="btn" href="${a.apk}" data-ios="${r}${a.id}/#iphone" data-label="Get it on iPhone">Download for Android</a>`;
 // Every app gets the same card: a row on phones, a tall card on wide screens. The whole card opens the app's page, the button downloads.
 const card=(a,r)=>`<div class="card"><span class="pic"><img src="${r}assets/${a.id}.svg" width="96" height="96" alt=""></span><div class="tx"><h2><a href="${r}${a.id}/">${a.name}</a></h2><p>${a.line}</p></div><a class="btn" href="${a.apk}" data-ios="${r}${a.id}/#iphone" data-label="Get it" aria-label="Download ${a.name} for Android" data-name="Get ${a.name} on iPhone">Download</a></div>`;
+// Reviews: site.json "reviews" is the web address of the Google script in _src/reviews.gs. While it is empty, the form is left out. "--reviews" builds it anyway, to look at.
+const RV=cfg.reviews||(process.argv.includes('--reviews')?'https://script.google.com/macros/s/DEMO/exec':'');
+const starPath='M12 3.200l2.700 5.600 6.100.850-4.450 4.250 1.100 6.050L12 17l-5.450 2.950 1.100-6.050L3.200 9.650l6.100-.850z';
+const reviews=(r,only)=>!RV?'':`<section class="sec rv" id="reviews" data-url="${RV}" data-app="${only?only.id:''}"><h2 class="rv-h" hidden>What people say</h2><div class="rvs" hidden></div>
+<div class="rv-box"><div class="rv-in"><h2>${only?'Tried '+only.name+'?':'Tried one of our apps?'}</h2><p>Tell us what is good and what is not. Loopy reads every one.</p>${catSVG(1,HOOD,'','page')}</div>
+<form novalidate>${only?`<input type="hidden" name="app" value="${only.id}">`:`<fieldset><legend>Which app?</legend><div class="rv-apps">${apps.map(a=>`<label><input type="radio" name="app" value="${a.id}" data-name="${a.name}"><span><img src="${r}assets/${a.id}.svg" width="40" height="40" alt="">${a.name}</span></label>`).join('')}</div></fieldset>`}
+<fieldset><legend>How is it?</legend><div class="rv-st">${[5,4,3,2,1].map(n=>`<input type="radio" name="stars" value="${n}" id="st${n}" aria-label="${n} ${n===1?'star':'stars'}"><label for="st${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${starPath}"/></svg></label>`).join('')}</div><span class="rv-w" aria-live="polite"></span></fieldset>
+<label class="rv-l" for="rvt">Your review</label><textarea id="rvt" name="text" rows="4" maxlength="500"></textarea>
+<label class="rv-l" for="rvn">Your name (optional)</label><input id="rvn" name="name" maxlength="30" autocomplete="given-name">
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="rv-x">
+<p class="rv-err" role="alert"></p><button class="btn">Send review</button><p class="rv-n">We may show your name and review on this website. <a href="${r}privacy.html#reviews">How we keep it</a></p></form>
+<div class="rv-ok" tabindex="-1" hidden>${catSVG(2,HOOD,'')}<h2>Thank you!</h2><p>We got it. Good reviews and bad ones both help us make the app better.</p><button class="btn alt rv-more" type="button">Write another</button></div></div></section><script defer src="${r}assets/reviews.js?v=${ver}"></script>`;
 const next=`<div class="next"><h2>More apps are on the way</h2><p>Is there an app you use that is full of ads, or asks you to pay for simple things? <a href="${cfg.instagram}">Tell us on Instagram</a> and we may build it next.</p></div>`;
 page('index.html','','Looper Zone: free apps with no ads','Free everyday apps with no ads, no login and no hidden charges: Habit Planner, Money and PDF Tools, for Android and iPhone.','share',`
 <section class="hero"><div><h1>Free apps that stay out of your way</h1><p>No ads, no login, no hidden charges.</p></div><div class="sit"><i></i>${pet(1)}</div></section>
 <section class="cards" id="apps">${apps.map(a=>card(a,'')).join('')}</section>
 ${next}
-<section class="why"><h2>How can it be free?</h2><div><p>Our apps run fully on your phone. What you type or open in them is never sent to us, so we have no big servers to pay for.</p><p>That is why we don't need ads, accounts or subscriptions.</p></div></section>`);
+<section class="why"><h2>How can it be free?</h2><div><p>Our apps run fully on your phone. What you type or open in them is never sent to us, so we have no big servers to pay for.</p><p>That is why we don't need ads, accounts or subscriptions.</p></div></section>
+${reviews('')}`);
 for(const a of apps)page(a.id+'/index.html','../',a.title,a.desc,'share-'+a.id,`
 <section class="app"><div><div class="id"><img class="icon" src="../assets/${a.id}.svg" width="72" height="72" alt=""><h1>${a.name}</h1></div><p class="lead">${a.lead}</p><div class="btns">${dl(a,'../')}<a class="btn alt" href="#iphone">Use it on iPhone</a></div><p class="meta">Version ${a.version}. ${a.size}. Android 8 or newer.</p></div>
 <div class="stagebox">${phone('../',...a.hero)}${pet(2,a.hold)}</div></section>
@@ -40,10 +53,13 @@ ${a.shots.map(([n,alt,b,t])=>`<figure>${phone('../',n,alt,1)}<figcaption><b>${b}
 <div id="iphone"><h3>iPhone</h3><ol><li>Open the app in Safari with the button below.</li><li>Tap the Share button, then Add to Home Screen.</li><li>Open it from your home screen. It works without internet.</li></ol><a class="btn" href="app/">Open the app</a><p class="n">${a.iphone}</p></div></div></section>
 <section class="sec"><h2>Questions</h2><div class="faq">${a.faq.map(([q,t])=>`
 <details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>
+${reviews('../',a)}
 <section class="sec"><h2>More free apps</h2><div class="cards">${apps.filter(x=>x!==a).map(x=>card(x,'../')).join('')}</div></section>`);
 page('privacy.html','','Privacy: Looper Zone','What Looper Zone apps and this website do with your data.','share',`<article class="doc"><h1>Privacy</h1><p>Our apps do not collect your data. This page explains what that means for each app.</p>
 ${apps.map(a=>`<h2 id="${a.id}">${a.name}</h2>${a.privacy.map(t=>`<p>${t}</p>`).join('')}`).join('\n')}
 <h2>Phone backups</h2><p>On Android, your phone may include data from ${apps.filter(a=>a.backup).map(a=>a.name).join(' and ')} in its own backup to your Google account, if you have turned that on in your phone settings. A backup file you save yourself goes only where you choose to save it.</p>
+${RV?`<h2 id="reviews">Reviews</h2><p>When you send a review on this website, we keep the app, your stars, your words, the date and the name you typed in a Google Sheet that belongs to Looper Zone. We do not ask for your email or phone number. We may show the review with that name on this website. To remove it, message us on Instagram.</p><p>The review part of our pages is loaded from Google, and Google may record visitor IP addresses for security.</p>`:''}
 <h2>This website</h2><p>We do not use cookies or tracking here. The site is hosted on GitHub Pages, and GitHub may record visitor IP addresses for security.</p>
 <h2>Contact</h2><p>Questions? <a href="${cfg.instagram}">Message us on Instagram</a>.</p></article>`);
 fs.copyFileSync(path.join(root,'_src/style.css'),path.join(root,'assets/style.css'));
+fs.copyFileSync(path.join(root,'_src/reviews.js'),path.join(root,'assets/reviews.js'));
