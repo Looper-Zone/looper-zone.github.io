@@ -7,7 +7,7 @@ body{margin:0;background:var(--page);color:var(--ink);font:600 17px/1.55 Nunito,
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}p{margin:0}
 a{color:inherit;text-underline-offset:4px}img,svg{display:block;max-width:100%}img{height:auto}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.w{max-width:1120px;margin:auto;padding:0 20px}
+.w{margin:auto;padding:0 clamp(20px,3.6vw,76px)}
 .top{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
 .brand{display:flex;align-items:center;gap:11px;font:500 21px Fredoka,sans-serif;text-decoration:none;min-height:44px}.brand svg{width:27px;height:34px}
 .soc{display:flex;gap:4px}.soc a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.soc a:hover{background:#0000000f}.soc svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -39,6 +39,12 @@ details{border-top:1px solid var(--line);padding:4px 0}details:last-child{border
 .next{padding:36px 56px}.more{grid-template-columns:repeat(3,1fr)}.more .next{padding:32px 28px}.why{grid-template-columns:1fr 1.35fr;padding:100px 0;gap:48px}.app{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;padding:36px 0 20px}.stagebox{height:520px}.stagebox .phone{width:290px;left:44px;top:48px}.stagebox .pet{width:230px;right:10px}.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;overflow:visible;margin:32px 0 0;padding:0}.sec{padding-top:84px}.how{grid-template-columns:1fr 1fr}.how>div{padding:36px}}
 .sec .tile h2{font-size:27px}@media (max-width:599px){.sec .tile h2{font-size:22px}}
 @media (min-width:860px){.more.two{grid-template-columns:1fr 1fr;margin-top:28px}}
+/* wide laptops and monitors: the page fills the screen, so the pieces grow with it */
+@media (min-width:1200px){.hero h1{font-size:clamp(84px,7.6vw,150px)}.hero p{font-size:clamp(22px,1.7vw,30px)}.shelf{min-height:clamp(500px,39vw,760px)}.shelf .txt{padding-left:clamp(56px,5vw,110px)}.shelf h2,.app h1{font-size:clamp(52px,4.6vw,88px)}.shelf .txt>p,.app .lead{font-size:clamp(20px,1.65vw,30px)}.icon{width:clamp(72px,6vw,112px);height:auto}
+.show .phone{width:clamp(270px,22vw,420px);right:clamp(206px,17vw,330px);top:clamp(54px,4vw,80px)}.show .pet{width:clamp(236px,19vw,370px);right:2vw}.sunny{width:46vw;height:46vw;right:-9vw;bottom:-22vw}
+.stagebox{height:clamp(520px,42vw,800px)}.stagebox .phone{width:clamp(290px,24vw,460px);left:4vw;top:4vw}.stagebox .pet{width:clamp(230px,19vw,360px);right:1.4vw}
+.tile .pic{height:clamp(176px,16vw,300px)}.tile .pic img{width:clamp(96px,8vw,150px)}.tile h2,.sec .tile h2{font-size:clamp(27px,2.1vw,38px)}.tile p,.next p{font-size:clamp(17px,1.25vw,22px)}.next h2{font-size:clamp(27px,2.1vw,38px)}
+.why p,.how li,.faq p,summary{font-size:clamp(18px,1.35vw,23px)}.why h2,.sec h2{font-size:clamp(42px,3.2vw,60px)}.shots{gap:clamp(24px,3vw,60px)}.shots figcaption{font-size:clamp(16px,1.2vw,21px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:599px){.more{gap:12px;margin-top:12px}.tile{display:grid;grid-template-columns:72px 1fr;column-gap:16px;align-items:center;border-radius:28px;padding:16px}.tile .pic{grid-row:1/3;height:72px;border-radius:19px;background:none}.tile .pic img{width:72px;border-radius:19px}.tile h2{font-size:22px;margin:0;align-self:end}.tile p{font-size:16px;line-height:1.4;margin:3px 0 0;align-self:start}.tile .get{display:none}.tile:hover .pic{background:none}.tile:hover img{transform:none}}
 @media (min-width:600px) and (max-width:859px){.more{grid-template-columns:1fr 1fr}}

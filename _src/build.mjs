@@ -1,8 +1,9 @@
 // Run: node _src/build.mjs. Builds every page of the site.
-import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
+import fs from 'node:fs';import{createHash}from'node:crypto';import path from 'node:path';import{fileURLToPath}from'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..'),cfg=JSON.parse(fs.readFileSync(path.join(root,'_src/site.json')));
 const cat=fs.readFileSync(path.join(root,'_src/cat.js'),'utf8'),{catSVG,LZ}=new Function(cat+';return{catSVG,LZ}')();
 const HOOD=['#1c1d21','#3a3d44','#ffffff'],lz=`<svg viewBox="80 95 840 1065" fill="currentColor" aria-hidden="true"><path d="${LZ}"/></svg>`;
+const ver=createHash('sha256').update(fs.readFileSync(path.join(root,'_src/style.css'))).digest('hex').slice(0,8); // a new address after each style change, so browsers do not show the old look
 const S={instagram:['Instagram','<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.500 7.500v.01"/>'],youtube:['YouTube','<rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10 9.500l5 2.500-5 2.500z"/>'],x:['X','<path d="M4 4l11.700 16H20L8.300 4zM4 20l6.800-6.800M13.200 10.800L20 4"/>']};
 const soc=`<div class="soc">${Object.keys(S).filter(k=>cfg[k]).map(k=>`<a href="${cfg[k]}" aria-label="Looper Zone on ${S[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${S[k][1]}</svg></a>`).join('')}</div>`;
 const pet=(m,hold)=>`<button class="pet" aria-label="Pat Loopy the cat">${catSVG(m,HOOD,'',hold)}</button>`;
@@ -11,7 +12,7 @@ const page=(file,r,title,desc,share,body)=>{const url=cfg.base+file.replace(/ind
   const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}"><meta name="theme-color" content="#f0f1f3">
 <link rel="canonical" href="${url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${cfg.base}assets/${share}.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${r}assets/lz.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${r}assets/lz-180.png"><link rel="preload" href="${r}assets/fredoka-500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}assets/style.css"></head><body>
+<link rel="icon" href="${r}assets/lz.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${r}assets/lz-180.png"><link rel="preload" href="${r}assets/fredoka-500.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${r}assets/style.css?v=${ver}"></head><body>
 <header class="w top"><a class="brand" href="${r||'./'}">${lz}Looper Zone</a>${soc}</header>
 <main class="w">${body}</main>
 <footer><div class="w"><div>${apps.map(a=>`<a class="t" href="${r}${a.id}/">${a.name}</a>`).join('')}<a class="t" href="${r}privacy.html">Privacy</a></div>${soc}</div></footer>
