@@ -8,7 +8,7 @@
   "hold": "",
   "line": "Habits, tasks and a study timer.",
   "title": "Habit Planner: free habit tracker, no ads",
-  "desc": "A free habit planner with a study timer, to-do list and reminders. No ads, no login. For Android and iPhone.",
+  "desc": "A free habit planner with a study timer, to-do list and reminders. No ads, no login. For Android, iPhone and computers.",
   "lead": "Habits you do every day, tasks you do once, and a cat who cheers for both.",
   "hero": [
    "habits-dark",
@@ -47,6 +47,10 @@
     "No. Every feature is free, and there are no ads."
    ],
    [
+    "Can I use it on my phone and my computer?",
+    "Yes. Each keeps its own data, because nothing is sent to a server. To move your data, save a backup in Settings on one and restore it on the other."
+   ],
+   [
     "Where is my data kept?",
     "Only on your phone. We cannot see it. This also means we cannot bring it back if you lose your phone, so save a backup from Settings now and then."
    ],
@@ -63,7 +67,8 @@
    "Your habits, tasks and settings are saved on your phone. The app has no ads, no login and no tracking, and it does not send your data to us or to anyone else.",
    "On Android it asks to show notifications, so it can remind you. It also uses alarms, so reminders ring on time, and it sets them again after your phone restarts."
   ],
-  "backup": true
+  "backup": true,
+  "computer": "Install it, so your browser does not clear it. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other."
  },
  {
   "id": "money",
@@ -74,7 +79,7 @@
   "hold": "coin",
   "line": "Track spending, keep to a budget.",
   "title": "Money: free spending tracker, no ads",
-  "desc": "A free spending tracker with a monthly budget and an Excel file. No ads, no login, no bank access. For Android and iPhone.",
+  "desc": "A free spending tracker with a monthly budget and an Excel file. No ads, no login, no bank access. For Android, iPhone and computers.",
   "lead": "Note what you spend in a few seconds, and see what is left for the month.",
   "hero": [
    "money-dark",
@@ -113,6 +118,10 @@
     "No. Every feature is free, and there are no ads."
    ],
    [
+    "Can I use it on my phone and my computer?",
+    "Yes. Each keeps its own data, because nothing is sent to a server. To move your data, save a backup in Settings on one and restore it on the other."
+   ],
+   [
     "Does it read my bank account or SMS?",
     "No. It never asks for them. You type what you spend, so nobody else sees it."
    ],
@@ -137,7 +146,8 @@
    "What you spend, what you get and your budget are saved on your phone. The app never asks for your bank account, SMS or contacts. It has no ads, no login and no tracking, and it does not send your data to us or to anyone else.",
    "On Android it asks to show notifications and uses alarms, only for the evening reminder, and sets that again after your phone restarts."
   ],
-  "backup": true
+  "backup": true,
+  "computer": "Install it, so your browser does not clear it. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other."
  },
  {
   "id": "pdf-tools",
@@ -211,6 +221,7 @@
    "Your photos and PDFs are opened, changed and kept only on your phone. The Android app asks for no permissions at all, not even internet, so it cannot send your files anywhere. A file leaves the app only when you share or save it yourself.",
    "PDFs in My files are not part of your phone's backup to Google."
   ],
-  "backup": false
+  "backup": false,
+  "computer": "You can drop PDFs and photos straight into the window."
  }
 ]
