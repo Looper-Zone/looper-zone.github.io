@@ -3,7 +3,7 @@
  * Looper Zone reviews. Paste this in a Google Sheet: Extensions > Apps Script, then Deploy > New deployment > Web app,
  * "Execute as: Me", "Who has access: Anyone". Every review becomes a row. Only rows with the Show box ticked appear on the website.
  */
-const APPS = ['habit-planner', 'money', 'pdf-tools'];
+const APPS = ['habit-planner', 'money', 'pdf-tools', 'split'];
 const HEAD = ['Show', 'Date', 'App', 'Stars', 'Name', 'Review'];
 
 function sheet_() {

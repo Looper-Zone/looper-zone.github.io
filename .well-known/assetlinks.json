@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "com.looperzone.split",
+   "sha256_cert_fingerprints": [
+    "91:11:65:B2:52:8B:C4:3A:63:35:D7:17:45:E7:B5:95:BE:28:09:7B:46:05:17:A5:81:A3:09:2F:BF:C9:AB:3F"
+   ]
+  }
+ }
+]

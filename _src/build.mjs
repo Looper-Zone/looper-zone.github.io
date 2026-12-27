@@ -23,6 +23,7 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel
   fs.writeFileSync(path.join(root,file),html)};
 // apps.json holds everything about each app. "apk" is the download link of the signed app. On an iPhone the button leads to the iPhone steps instead.
 const apps=JSON.parse(fs.readFileSync(path.join(root,'_src/apps.json')));
+const names=apps.map(a=>a.name).join(', ').replace(/, ([^,]*)$/,' and $1');
 const dl=(a,r)=>`<a class="btn" href="${a.apk}" data-ios="${r}${a.id}/#iphone" data-label="Get it on iPhone" data-desk="${r}${a.id}/app/" data-desk-label="Use it on this computer">Download for Android</a>`;
 // Every app gets the same card: a row on phones, a tall card on wide screens. The whole card opens the app's page, the button downloads.
 const card=(a,r)=>`<div class="card"><span class="pic"><img src="${r}assets/${a.id}.svg" width="96" height="96" alt=""></span><div class="tx"><h2><a href="${r}${a.id}/">${a.name}</a></h2><p>${a.line}</p></div><a class="btn" href="${a.apk}" data-ios="${r}${a.id}/#iphone" data-label="Get it" data-desk="${r}${a.id}/app/" data-desk-label="Open" data-desk-name="Open ${a.name} on this computer" aria-label="Download ${a.name} for Android" data-name="Get ${a.name} on iPhone">Download</a></div>`;
@@ -39,13 +40,15 @@ const reviews=(r,only,all)=>!RV?'':`<section class="sec rv" id="reviews" data-ur
 <p class="rv-err" role="alert"></p><button class="btn">Send review</button><p class="rv-n">We may show your name and review on this website. <a href="${r}privacy.html#reviews">How we keep it</a></p></form>
 <div class="rv-ok" tabindex="-1" hidden>${catSVG(2,HOOD,'')}<h2>Thank you!</h2><p>We got it. Good reviews and bad ones both help us make the app better.</p><button class="btn alt rv-more" type="button">Write another</button></div></div></section><script defer src="${r}assets/reviews.js?v=${ver}"></script>`;
 const next=`<div class="next"><h2>More apps are on the way</h2><p>Is there an app you use that is full of ads, or asks you to pay for simple things? <a href="${cfg.instagram}">Tell us on Instagram</a> and we may build it next.</p></div>`;
-page('index.html','','Looper Zone: free apps with no ads','Free everyday apps with no ads, no login and no hidden charges: Habit Planner, Money and PDF Tools, for Android, iPhone and computers.','share',`
+page('index.html','','Looper Zone: free apps with no ads','Free everyday apps with no ads, no login and no hidden charges: '+names+', for Android, iPhone and computers.','share',`
 <section class="hero"><div><h1>Free apps that stay out of your way</h1><p>No ads, no login, no hidden charges.</p></div><div class="sit"><i></i>${pet(1)}</div></section>
 <section class="cards" id="apps">${apps.map(a=>card(a,'')).join('')}</section>
 ${next}
 <section class="why"><h2>How can it be free?</h2><div><p>Our apps run fully on your own phone or computer. What you type or open in them is never sent to us, so we have no big servers to pay for.</p><p>That is why we don't need ads, accounts or subscriptions.</p></div></section>
 ${reviews('')}`);
-for(const a of apps)page(a.id+'/index.html','../',a.title,a.desc,'share-'+a.id,`
+// "Check for a new version" in an Android app opens its page with ?v=1.0
+const ver2=a=>`<div class="newv" id="nv" hidden></div><script>{const v=new URLSearchParams(location.search).get('v'),n=${JSON.stringify(a.version)};if(/^\\d+(\\.\\d+)*$/.test(v||'')){const d=n.split('.').map((x,i)=>x-(v.split('.')[i]||0)).find(x=>x)||0,e=document.getElementById('nv');e.hidden=false;e.innerHTML=d>0?'<div><h2>Version '+n+' is here</h2><p>You have '+v+'. Install the new file over the old one. Your data stays.</p></div><a class="btn" href=${JSON.stringify(a.apk)}>Download</a>':'<div><h2>You have the newest version</h2><p>Nothing to do. You can go back to the app.</p></div>'}}</script>`;
+for(const a of apps)page(a.id+'/index.html','../',a.title,a.desc,'share-'+a.id,`${ver2(a)}
 <section class="app"><div><div class="id"><img class="icon" src="../assets/${a.id}.svg" width="72" height="72" alt=""><h1>${a.name}</h1></div><p class="lead">${a.lead}</p><div class="btns">${dl(a,'../')}<a class="btn alt" href="#iphone" data-desk="#install" data-desk-label="Get it on your phone">Use it on iPhone</a></div><p class="meta">Version ${a.version}. ${a.size}. Android 8 or newer.</p></div>
 <div class="stagebox">${phone('../',...a.hero)}${pet(2,a.hold)}</div></section>
 <section class="sec"><h2>What you can do with it</h2><div class="shots">
@@ -57,7 +60,7 @@ ${a.shots.map(([n,alt,b,t])=>`<figure>${phone('../',n,alt,1)}<figcaption><b>${b}
 <details><summary>${q}</summary><p>${t}</p></details>`).join('')}</div></section>
 ${reviews('../',a)}
 <section class="sec"><h2>More free apps</h2><div class="cards">${apps.filter(x=>x!==a).map(x=>card(x,'../')).join('')}</div></section>`);
-if(RV)page('reviews.html','','Reviews: Looper Zone','What people say about Habit Planner, Money and PDF Tools. Write your own review, no login needed.','share',reviews('',null,true));
+if(RV)page('reviews.html','','Reviews: Looper Zone','What people say about '+names+'. Write your own review, no login needed.','share',reviews('',null,true));
 page('privacy.html','','Privacy: Looper Zone','What Looper Zone apps and this website do with your data.','share',`<article class="doc"><h1>Privacy</h1><p>Our apps do not collect your data. This page explains what that means for each app.</p>
 ${apps.map(a=>`<h2 id="${a.id}">${a.name}</h2>${a.privacy.map(t=>`<p>${t}</p>`).join('')}`).join('\n')}
 <h2>iPhone and computer</h2><p>There the apps run in your browser. What you save stays in that browser on that device, and it is gone if you clear the browser's data.</p>

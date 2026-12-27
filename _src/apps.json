@@ -223,5 +223,92 @@
   ],
   "backup": false,
   "computer": "You can drop PDFs and photos straight into the window."
+ },
+ {
+  "id": "split",
+  "name": "Split",
+  "version": "1.0",
+  "apk": "https://github.com/Looper-Zone/split/releases/download/v1.0/split.apk",
+  "size": "Under 1 MB",
+  "hold": "pizza",
+  "line": "Share costs with friends, fair and fast.",
+  "title": "Split: share bills with friends, free, no ads",
+  "desc": "Split trip, room and food bills with friends. See who pays whom, with UPI QR and a link to share. No ads, no login. For Android, iPhone and computers.",
+  "lead": "Trips, shared rooms, or tea with friends. Add what each one paid, and see who pays whom.",
+  "hero": [
+   "split-dark",
+   "The Split home screen in dark mode, with a trip, a room and a ride"
+  ],
+  "shots": [
+   [
+    "split-add",
+    "Choosing who paid for a dinner and who shares it",
+    "Add it in seconds",
+    "Someone did not eat? Untick them. Or use own amounts and shares."
+   ],
+   [
+    "split-pays",
+    "A list of three payments that settle a trip",
+    "Who pays whom",
+    "As few payments as possible, with a UPI QR for each."
+   ],
+   [
+    "split-link",
+    "A funny reminder message from the cat",
+    "Ask without the awkwardness",
+    "Loopy writes the reminder: polite, funny or in Tanglish."
+   ],
+   [
+    "split-story",
+    "A yellow picture with the totals of a trip",
+    "End with a story card",
+    "A picture of the trip, with awards for your friends."
+   ]
+  ],
+  "iphone": "When a friend sends you a link, copy the whole message and paste it in the app from your home screen. Links tapped in WhatsApp open in Safari, which keeps its own data.",
+  "computer": "Install it, so your browser does not clear your data. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other.",
+  "faq": [
+   [
+    "Do I have to pay for anything?",
+    "No. Every feature is free, and there are no ads."
+   ],
+   [
+    "Do my friends need the app?",
+    "No. Send them the link. It opens in their browser with the full account, and they can add spends and send the link back to you."
+   ],
+   [
+    "Does it update by itself on my friends' phones?",
+    "No. That would need a login and a server that keeps your data. When something changes, send the link again. Split adds only what is new."
+   ],
+   [
+    "Does the money go through this app?",
+    "No. Split shows a UPI QR with the amount filled in, and your payment app does the rest. Always check the name there before you pay. Split cannot see if the money arrived, so tap Paid yourself."
+   ],
+   [
+    "Can I use it for a shared room?",
+    "Yes. Turn on Every month for rent, and it adds itself. If someone moves out, mark that, and they are left out of new spends."
+   ],
+   [
+    "What is a pool?",
+    "Everyone puts in the same money at the start and one friend keeps it. Split shows how much is left."
+   ],
+   [
+    "The link does not open. What can I do?",
+    "Ask your friend to copy the whole message, then open Split, tap \"I have a link from a friend\" and paste it."
+   ],
+   [
+    "How do I get a new version?",
+    "In the Android app, open Settings and tap Check for a new version. Install the new file over the old one. Your groups stay as they are."
+   ],
+   [
+    "Where is my data kept?",
+    "Only on your phone. We cannot see it. This also means we cannot bring it back if you lose your phone, so save a backup from Settings now and then."
+   ]
+  ],
+  "privacy": [
+   "Your groups, names, amounts and UPI IDs are saved on your phone. The Android app asks for no permissions at all, not even internet. It has no ads, no login and no tracking, and it does not send your data to us or to anyone else.",
+   "When you share a group, the whole account is packed inside the link, after the # sign. Browsers do not send that part to a website, so we never see it. Anyone who has the link can read it, so share it only with your group. Your own UPI ID goes along only if you leave that switch on. Your friends' UPI IDs are never added."
+  ],
+  "backup": true
  }
 ]

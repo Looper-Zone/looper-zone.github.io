@@ -93,3 +93,5 @@ footer{padding:12px 0 20px;margin-top:26px}footer .w{gap:0 16px}footer a.t{margi
 /* three ways to install */
 @media (min-width:860px){.how{grid-template-columns:repeat(3,1fr)}.how>div{padding:30px 28px;display:flex;flex-direction:column;align-items:flex-start}.how ol{flex:0 0 auto}}
 @media (max-width:599px){.on-android #computer,.on-ios #computer{display:none}}
+
+.newv{background:var(--sun);border-radius:30px;padding:24px 28px;margin:16px 0 28px;display:flex;align-items:center;gap:20px;color:#17181a}.newv[hidden]{display:none}.newv div{flex:1}.newv h2{font-size:26px}.newv p{margin-top:4px;font-size:17px}@media (max-width:560px){.newv{flex-direction:column;align-items:stretch;gap:14px;padding:20px}.newv .btn{text-align:center}}

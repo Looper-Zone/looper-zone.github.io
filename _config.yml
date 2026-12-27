@@ -1,0 +1,2 @@
+# GitHub leaves out folders that start with a dot unless they are named here. Split needs this one, so links open in the app.
+include: [".well-known"]
