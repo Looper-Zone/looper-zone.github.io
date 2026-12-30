@@ -318,5 +318,97 @@
    "When you share a group, the whole account is packed inside the link, after the # sign. Browsers do not send that part to a website, so we never see it. Anyone who has the link can read it, so share it only with your group. Your own UPI ID goes along only if you leave that switch on. Your friends' UPI IDs are never added."
   ],
   "backup": true
+ },
+ {
+  "id": "college",
+  "name": "College",
+  "version": "1.0",
+  "apk": "https://github.com/Looper-Zone/college/releases/download/v1.0/college.apk",
+  "size": "Under 1 MB",
+  "hold": "book",
+  "line": "Attendance, leave, exams and CGPA.",
+  "title": "College: attendance, leave planner and CGPA, free, no ads",
+  "desc": "See how many classes you can still miss, plan a leave, keep exam dates and work out your CGPA. English and Tanglish. No ads, no login. For Android, iPhone and computers.",
+  "lead": "Know how many classes you can still miss, what you need in the exam, and where your CGPA is going.",
+  "hero": [
+   "college-dark",
+   "The College home screen in dark mode, with today's classes to mark"
+  ],
+  "shots": [
+   [
+    "college-miss",
+    "A subject at 87.5% that says 3 more classes can be missed",
+    "How many can I miss?",
+    "Every subject says it. Try what happens if you miss two more."
+   ],
+   [
+    "college-plan",
+    "A calendar with two leave days and the subjects that fall below the limit",
+    "Plan a leave first",
+    "Tap the days. It shows which subjects fall below the limit, and the best day."
+   ],
+   [
+    "college-marks",
+    "Internal marks of a subject and the exam mark needed to pass",
+    "What do I need in the exam?",
+    "Type your internals. It shows the mark to pass and for each grade."
+   ],
+   [
+    "college-link",
+    "Choosing to send exam dates or the whole setup to the class",
+    "One link for the whole class",
+    "The rep sets it up once. Friends open the link and only add their own numbers."
+   ]
+  ],
+  "iphone": "Reminders and the home screen widget are only in the Android app. When your class sends a link, copy the whole message and paste it in the app from your home screen. Links tapped in WhatsApp open in Safari, which keeps its own data.",
+  "computer": "Install it, so your browser does not clear your data. Your phone and computer keep separate data. To move it, save a backup in Settings on one and restore it on the other.",
+  "faq": [
+   [
+    "Do I have to pay for anything?",
+    "No. Every feature is free, and there are no ads."
+   ],
+   [
+    "Does it work for my college?",
+    "It asks how your college counts: every period, half day or full day, weekdays or Day order, the attendance you need, and how marks are split. Answers for Anna University (2025 and 2021), Madras University, Madurai Kamaraj University, JNTU Hyderabad, VTU, Tamil Nadu polytechnics and B.Pharm are ready to fill in. You can change every one of them."
+   ],
+   [
+    "Is the attendance here official?",
+    "No. It is your own count. If your college shows a different number, type that number and the app goes on from there."
+   ],
+   [
+    "Do I have to open it every day?",
+    "No. On Android a notification asks in the evening, and you can answer it there. The home screen widget has the same button. If you forget a few days, one tap marks them."
+   ],
+   [
+    "Can the rep see my attendance or marks?",
+    "No, and you cannot see theirs. A class link carries only the subjects, timetable, marks setup, holidays and exam dates."
+   ],
+   [
+    "The class changed an exam date. What now?",
+    "The rep sends a new link. The app shows what is new and adds only that. Your attendance and marks stay."
+   ],
+   [
+    "Which languages does it have?",
+    "English and Tanglish. It asks when you open it first, and you can change it in Settings."
+   ],
+   [
+    "How sure is the grade?",
+    "The sums follow the rules you chose. Some colleges compare the whole class before they give a grade, so there the app can only say about where you are."
+   ],
+   [
+    "How do I get a new version?",
+    "In the Android app, open Settings and tap Check for a new version. Install the new file over the old one. Your data stays."
+   ],
+   [
+    "Where is my data kept?",
+    "Only on your phone. We cannot see it. This also means we cannot bring it back if you lose your phone, so save a backup from Settings now and then."
+   ]
+  ],
+  "privacy": [
+   "Your subjects, attendance, marks and exam dates are saved on your phone. The Android app has no internet permission. It asks for permission to show notifications, only for your reminders. It has no ads, no login and no tracking, and it does not send your data to us or to anyone else.",
+   "When you share a class link, the subjects, timetable, marks setup, holidays and exam dates are packed inside the link, after the # sign, together with the class name if you typed one. Browsers do not send that part to a website, so we never see it. Your own attendance, marks and GPA are never in the link.",
+   "\"Ask AI\" only makes a question that you can copy or send to the AI app you use. Nothing is sent by itself."
+  ],
+  "backup": true
  }
 ]
